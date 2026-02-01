@@ -1,4 +1,6 @@
-from typing import List, Dict
+import os.path
+from pathlib import Path
+from typing import List, Dict, Tuple
 
 import torch
 from torch import nn
@@ -38,7 +40,7 @@ def train_model(
 
     dataloader = DataLoader(
         dataset,
-        batch_size=32,
+        batch_size=batch_size,
         collate_fn=collate_fn,
         num_workers=0,
     )
@@ -73,3 +75,28 @@ def train_model(
             loss.backward()
             optimizer.step()
             optimizer.zero_grad(set_to_none=True)
+
+
+def save_model(model: TransformerTranslator, path: str | Path, epoch: int):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+
+    torch.save(
+        {"model_state_dict": model.state_dict(), "epoch": epoch},
+        path,
+    )
+
+
+def load_model(
+    model: TransformerTranslator, path: str | Path, device: str | torch.device = "cpu"
+) -> Tuple[TransformerTranslator | None, int | None]:
+    if not os.path.isfile(path):
+        return None, None
+
+    checkpoint = torch.load(path, map_location=device)
+
+    model.load_state_dict(checkpoint["model_state_dict"])
+    model.to(device)
+    model.eval()
+
+    return model, checkpoint["epoch"]

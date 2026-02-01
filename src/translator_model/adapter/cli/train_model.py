@@ -1,3 +1,4 @@
+import uuid
 from os import unlink
 
 import torch
@@ -11,7 +12,7 @@ from translator_model.adapter.iterators import TqdmProgress
 from translator_model.domain.dataset import StreamingTranslationDataset
 from translator_model.domain.factories import create_transformer_translator
 from translator_model.domain.tokenizer import train_tokenizer, Tokenizer
-from translator_model.domain.train import train_model
+from translator_model.domain.train import train_model, save_model
 
 device = (
     "cuda"
@@ -36,6 +37,8 @@ batch_size = 50
 epochs = 2
 lr = 0.01
 
+save_path = f"/tmp/model_{uuid.uuid4().hex}.pt"
+
 model = create_transformer_translator(
     embedding_dim, ff_len, vocab_size, seq_len, dropout, heads
 )
@@ -59,3 +62,5 @@ try:
     train_model(model, ds, progress, lr, device, epochs, batch_size)
 finally:
     unlink(tokenizer_filename)
+
+save_model(model, save_path, epochs)
