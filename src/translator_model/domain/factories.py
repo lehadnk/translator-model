@@ -9,7 +9,7 @@ from translator_model.domain.model import (
     Encoder,
     Decoder,
     InputEmbedding,
-    PositionalEncoder,
+    SinusoidalPositionalEncoder,
     ProjectionLayer,
     TransformerTranslator,
 )
@@ -48,8 +48,8 @@ def create_transformer_translator(
         ),
         InputEmbedding(embedding_len, vocab_size),
         InputEmbedding(embedding_len, vocab_size),
-        PositionalEncoder(dropout, embedding_len, seq_len),
-        PositionalEncoder(dropout, embedding_len, seq_len),
+        SinusoidalPositionalEncoder(dropout, embedding_len, seq_len),
+        SinusoidalPositionalEncoder(dropout, embedding_len, seq_len),
         ProjectionLayer(embedding_len, vocab_size),
     )
 

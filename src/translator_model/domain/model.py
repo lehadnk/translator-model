@@ -16,7 +16,7 @@ class InputEmbedding(nn.Module):
         return self.embedding(x) * self.input_embedding_len_sqrt
 
 
-class PositionalEncoder(nn.Module):
+class SinusoidalPositionalEncoder(nn.Module):
     def __init__(
         self, dropout: float, input_embedding_len: int, seq_len: int, n: int = 10_000
     ):
@@ -263,8 +263,8 @@ class TransformerTranslator(nn.Module):
         decoder: Decoder,
         src_embed: InputEmbedding,
         tgt_embed: InputEmbedding,
-        src_pos: PositionalEncoder,
-        tgt_pos: PositionalEncoder,
+        src_pos: SinusoidalPositionalEncoder,
+        tgt_pos: SinusoidalPositionalEncoder,
         projection_layer: ProjectionLayer,
     ) -> None:
         super().__init__()

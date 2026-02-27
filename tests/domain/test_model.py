@@ -4,7 +4,7 @@ from torch.nn import Dropout
 
 from src.translator_model.domain.model import (
     InputEmbedding,
-    PositionalEncoder,
+    SinusoidalPositionalEncoder,
     MultiHeadAttention,
     EncoderBlock,
     DecoderBlock,
@@ -35,7 +35,7 @@ def test_positional_encoder():
     input_embeddings_len = 8
     embeddings = torch.rand((8, seq_len, input_embeddings_len))
 
-    encoder = PositionalEncoder(Dropout(0.2), input_embeddings_len, seq_len)
+    encoder = SinusoidalPositionalEncoder(Dropout(0.2), input_embeddings_len, seq_len)
     pe = encoder.forward(embeddings)
 
     assert pe.shape == (8, seq_len, input_embeddings_len)
@@ -133,8 +133,8 @@ def test_transformer():
         ),
         InputEmbedding(embedding_len, vocab_size),
         InputEmbedding(embedding_len, vocab_size),
-        PositionalEncoder(0.2, embedding_len, seq_len),
-        PositionalEncoder(0.2, embedding_len, seq_len),
+        SinusoidalPositionalEncoder(0.2, embedding_len, seq_len),
+        SinusoidalPositionalEncoder(0.2, embedding_len, seq_len),
         ProjectionLayer(embedding_len, vocab_size),
     )
 

@@ -1,0 +1,3 @@
+COPY_ID = 10
+PAD_ID = 11
+VOCAB_SIZE = PAD_ID + 1
